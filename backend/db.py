@@ -1,6 +1,7 @@
 import os
 import sys
 import urllib.parse
+import certifi
 # pyrefly: ignore [missing-import]
 from dotenv import load_dotenv
 # pyrefly: ignore [missing-import]
@@ -63,7 +64,7 @@ async def connect_db():
             elif "localhost:27017" in parsed_uri and "/" not in parsed_uri.split("localhost:27017")[1]:
                 parsed_uri = f"{parsed_uri}/lifesaver"
 
-        mongodb_client = AsyncIOMotorClient(parsed_uri)
+        mongodb_client = AsyncIOMotorClient(parsed_uri, tlsCAFile=certifi.where())
         db = mongodb_client['lifesaver']
         
         # Ping the database to verify active connection
